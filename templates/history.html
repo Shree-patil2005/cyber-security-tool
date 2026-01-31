@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History | PhishGuard</title>
+    <style>
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        header, footer { background-color: #2c3e50; color: white; text-align: center; padding: 1.5rem; }
+        footer { margin-top: auto; font-size: 0.9rem; }
+
+        .container { 
+            max-width: 800px; 
+            margin: 20px auto; 
+            padding: 15px;
+            width: 95%; 
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 4px solid #3498db;
+        }
+
+        h2 { margin-bottom: 20px; color: #2c3e50; display: flex; align-items: center; gap: 10px; }
+
+        
+        .responsive-table {
+            width: 100%;
+            overflow-x: auto; 
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px; 
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        tr:hover { background-color: #fdfdfd; }
+
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .score-text { color: #e74c3c; font-weight: bold; }
+
+        
+        .delete-btn {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .delete-btn:hover { text-decoration: underline; }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🛡️ PhishGuard</h1>
+</header>
+
+<div class="container">
+    <div class="tool-card">
+        <h2> Scan History</h2>
+        
+        <div class="responsive-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>URL</th>
+                        <th>Status</th>
+                        <th>Score</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in data %}
+                    <tr>
+                        <td>#{{ h[0] }}</td>
+                        <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            {{ h[1] }}
+                        </td>
+                        <td>{{ h[2] }}</td>
+                        <td><span class="score-text">{{ h[3] }}%</span></td>
+                        <td>
+                            <a href="/delete/{{ h[0] }}" class="delete-btn" onclick="return confirm('Are you sure?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/" class="back-link">← Back to Dashboard</a>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 PhishGuard Security Hub. All rights reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Results | PhishGuard</title>
+    <style>
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        header, footer { background-color: #2c3e50; color: white; text-align: center; padding: 1.5rem; }
+        footer { margin-top: auto; font-size: 0.9rem; }
+
+        .container { 
+            max-width: 500px; 
+            margin: 20px auto; 
+            padding: 15px;
+            width: 90%; 
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 4px solid #e74c3c; 
+        }
+
+        h2, h3 { margin-bottom: 15px; color: #2c3e50; }
+        
+        .url-box { 
+            word-break: break-all; 
+            background: #f9f9f9; 
+            padding: 10px; 
+            border-radius: 5px; 
+            font-family: monospace;
+            font-size: 0.9rem;
+            border-left: 3px solid #3498db;
+            margin: 10px 0;
+        }
+
+        
+        .progress-container {
+            width: 100%;
+            background-color: #eee;
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .bar { 
+            height: 25px; 
+            background: linear-gradient(90deg, #e74c3c, #c0392b); 
+            color: white; 
+            text-align: center; 
+            line-height: 25px; 
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: width 0.5s ease-in-out;
+            
+            width: var(--p, 0%); 
+        }
+
+        ul { list-style: none; }
+        li { 
+            padding: 8px 0; 
+            border-bottom: 1px solid #eee; 
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .reason-item { display: block; color: #e67e22; font-weight: 500; margin-bottom: 5px; }
+        .reason-item::before { content: "• "; }
+
+        .nav-links { display: flex; gap: 10px; margin-top: 20px; }
+        .btn-secondary {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .btn-history { background-color: #95a5a6; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🛡️ PhishGuard Analysis</h1>
+</header>
+
+<div class="container">
+
+    <div class="tool-card">
+        <h2>🔍 Scan Result</h2>
+        <p><strong>Status:</strong> {{ result }}</p>
+        <div class="url-box">{{ url }}</div>
+
+        <p style="margin-top:15px; font-weight:bold;">Risk Score:</p>
+        <div class="progress-container">
+            <div class="bar" style="--p: {{ score }}%;">{{ score }}% Risk</div>
+        </div>
+    </div>
+
+    <div class="tool-card" style="border-top-color: #f1c40f;">
+        <h3>Detected Flags</h3>
+        {% if reasons %}
+            {% for r in reasons %}
+                <div class="reason-item">{{ r }}</div>
+            {% endfor %}
+        {% else %}
+            <p style="color: #27ae60;">No significant threats detected.</p>
+        {% endif %}
+    </div>
+
+    <div class="tool-card" style="border-top-color: #3498db;">
+        <h3>Security Info</h3>
+        <ul>
+            <li><span>Domain:</span> <strong>{{ report.domain }}</strong></li>
+            <li><span>HTTPS:</span> <strong>{{ report.https }}</strong></li>
+            <li><span>Login Form:</span> <strong>{{ report.login_form }}</strong></li>
+            <li><span>Domain Age:</span> <strong>{{ report.domain_age }}</strong></li>
+        </ul>
+    </div>
+
+    <div class="nav-links">
+        <a href="/" class="btn-secondary">New Scan</a>
+        <a href="/history" class="btn-secondary btn-history">History</a>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 PhishGuard Security Hub. All rights reserved.
+</footer>
+
+</body>
+</html>

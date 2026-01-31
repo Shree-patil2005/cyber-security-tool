@@ -1,0 +1,9 @@
+Flask
+requests
+validators
+tldextract
+python-whois
+beautifulsoup4
+cryptography
+pillow
+gunicorn
